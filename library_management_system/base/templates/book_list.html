@@ -1,0 +1,25 @@
+<h2>Library Management System</h2>
+<a href="{% url 'book_create' %}">Add New Book</a>
+<table border="3" cellpadding="12">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>ISBN</th>
+        <th>Available</th>
+        <th>Total</th>
+        <th>Actions</th>
+    </tr>
+    {% for book in books %}
+    <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.isbn }}</td>
+        <td>{{ book.available_copies }}</td>
+        <td>{{ book.total_copies }}</td>
+        <td>
+            <a href="{% url 'book_update' book.pk %}">Update</a> |
+            <a href="{% url 'book_delete' book.pk %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
